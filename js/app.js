@@ -39,7 +39,7 @@ const prog=()=>rec().progress,state=id=>{const p=prog()[id];return p?.done?'done
 const main=$('#main'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lvl=xp=>Math.floor(xp/100)+1,day=o=>new Date(Date.now()-o*864e5).toLocaleDateString('en-CA');
 const streakNow=s=>s.last===day(0)||s.last===day(1)?s.streak:0;
-function chips(){const s=rec().stats||{xp:0,streak:0},a=$('#chS'),b=$('#chX');if(!a)return;a.textContent='🔥 '+streakNow(s);a.title='Day streak';b.textContent='⭐ Lv '+lvl(s.xp)+' · '+s.xp+' XP'}
+function chips(){const s=rec().stats||{xp:0,streak:0},a=$('#chS'),b=$('#chX');if(!a)return;a.textContent=' '+streakNow(s);a.title='Day streak';b.textContent=' Lv '+lvl(s.xp)+' · '+s.xp+' XP'}
 function pop(t,el){const b=el?.getBoundingClientRect(),e=document.createElement('span');e.className='pop';e.textContent=t;e.style.left=(b?b.left+b.width/2:innerWidth/2)+'px';e.style.top=(b?b.top:innerHeight/2)+'px';document.body.append(e);setTimeout(()=>e.remove(),1000)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2700)}
 function confetti(n=150,el){if(still)return;const c=document.createElement('canvas'),r=el?.getBoundingClientRect(),X=r?r.left+r.width/2:innerWidth/2,Y=r?r.top+r.height/2:innerHeight/3,cols=['#86c99a','#f2d65c','#f0847a','#8ec5ff','#fff'];
